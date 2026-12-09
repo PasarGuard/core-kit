@@ -6,11 +6,14 @@ describe("package subpaths", () => {
     const xray = await import("@pasarguard/core-kit/xray");
     const xrayGenerators = await import("@pasarguard/core-kit/xray/generators");
     const wireguard = await import("@pasarguard/core-kit/wireguard");
+    const mtproto = await import("@pasarguard/core-kit/mtproto");
 
     expect(typeof root.createCoreConfigTemplate).toBe("function");
     expect(typeof xray.validateStrictXrayConfig).toBe("function");
     expect(typeof xrayGenerators.createDefaultXrayCoreConfigJson).toBe("function");
     expect(typeof wireguard.generateWireGuardKeyPair).toBe("function");
+    expect(typeof mtproto.validateTelemtCoreConfig).toBe("function");
+    expect(typeof mtproto.buildMtprotoProxyLink).toBe("function");
   });
 });
 

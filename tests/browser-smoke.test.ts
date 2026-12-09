@@ -23,9 +23,11 @@ describe("browser-safe bundle", () => {
         'import { createCoreConfigTemplate, validateCoreConfig } from "@pasarguard/core-kit";',
         'import { createDefaultXrayCoreConfigJson } from "@pasarguard/core-kit/xray/generators";',
         'import { generateWireGuardKeyPair } from "@pasarguard/core-kit/wireguard";',
+        'import { generateMtprotoSecret } from "@pasarguard/core-kit/mtproto";',
         'const template = createCoreConfigTemplate("xray");',
         'const validation = validateCoreConfig("xray", template.configJson);',
-        "console.log(template.kind, validation.ok, createDefaultXrayCoreConfigJson().length, generateWireGuardKeyPair().publicKey.length);"
+        'const mtprotoValidation = validateCoreConfig("mtproto", createCoreConfigTemplate("mtproto").configJson);',
+        "console.log(template.kind, validation.ok, createDefaultXrayCoreConfigJson().length, generateWireGuardKeyPair().publicKey.length, mtprotoValidation.ok, generateMtprotoSecret().length);"
       ].join("\n")
     );
 

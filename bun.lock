@@ -5,6 +5,7 @@
     "": {
       "name": "@pasarguard/core-kit",
       "dependencies": {
+        "@pasarguard/telemt-config-kit": "0.1.0",
         "@pasarguard/wireguard-config-kit": "0.1.0",
         "@pasarguard/xray-config-kit": "0.4.2",
       },
@@ -20,6 +21,8 @@
     "@noble/hashes": ["@noble/hashes@2.0.1", "", {}, "sha512-XlOlEbQcE9fmuXxrVTXCTlG2nlRXa9Rj3rr5Ue/+tX+nmkgbX720YHh0VR3hBF9xDvwnb8D2shVGOwNx+ulArw=="],
 
     "@noble/post-quantum": ["@noble/post-quantum@0.5.4", "", { "dependencies": { "@noble/curves": "~2.0.0", "@noble/hashes": "~2.0.0" } }, "sha512-leww0zzIirrvwaYMPI9fj6aRIlA/c6Y0/lifQQ1YOOyHEr0MNH3yYpjXeiVG+tWdPps4XxGclFWX2INPO3Yo5w=="],
+
+    "@pasarguard/telemt-config-kit": ["@pasarguard/telemt-config-kit@0.1.0", "", {}, "sha512-zqJpJvRwjXQ75FZsdQckRpSWxZNRhMG5yu4+dScCVUnPr7Dv2vmfE7jEj5OQO0EbRoKSy4lFCMrTJQ66sqLxJQ=="],
 
     "@pasarguard/wireguard-config-kit": ["@pasarguard/wireguard-config-kit@0.1.0", "", { "dependencies": { "@stablelib/x25519": "^2.0.1", "zod": "^3.25.76" } }, "sha512-vC4ULRfrgsN+W9mFLHFkr74G+6yPmMtxj1/1ZjIwulHPeQ5qHVGA0ed1vSMxL9f722rmV3jj/eMeRQCasGJsrw=="],
 

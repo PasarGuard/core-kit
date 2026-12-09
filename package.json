@@ -28,6 +28,10 @@
     "./wireguard": {
       "types": "./dist/wireguard.d.ts",
       "default": "./dist/wireguard.js"
+    },
+    "./mtproto": {
+      "types": "./dist/mtproto.d.ts",
+      "default": "./dist/mtproto.js"
     }
   },
   "scripts": {
@@ -37,6 +41,7 @@
     "prepack": "npm run build"
   },
   "dependencies": {
+    "@pasarguard/telemt-config-kit": "0.1.0",
     "@pasarguard/wireguard-config-kit": "0.1.0",
     "@pasarguard/xray-config-kit": "0.4.2"
   },
