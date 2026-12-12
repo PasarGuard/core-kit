@@ -3,6 +3,7 @@ import {
   coreKits,
   createCoreConfigTemplate,
   getCoreKit,
+  mtproto,
   supportedCoreKinds,
   validateCoreConfig,
   wireguard,
@@ -11,11 +12,53 @@ import {
 
 describe("core registry", () => {
   test("exposes stable supported core kinds", () => {
-    expect(supportedCoreKinds).toEqual(["xray", "wg"]);
+    expect(supportedCoreKinds).toEqual(["xray", "wg", "mtproto"]);
     expect(coreKits.xray.kind).toBe("xray");
     expect(coreKits.wg.kind).toBe("wg");
+    expect(coreKits.mtproto.kind).toBe("mtproto");
     expect(getCoreKit("xray").label).toBe("Xray");
     expect(getCoreKit("wg").label).toBe("WireGuard");
+    expect(getCoreKit("mtproto").label).toBe("MTProto");
+  });
+
+  test("creates the MTProto template, which asks for a real TLS domain", () => {
+    const template = createCoreConfigTemplate("mtproto");
+    expect(template.kind).toBe("mtproto");
+
+    const parsed = JSON.parse(template.configJson) as {
+      inbound_tag?: string;
+      general?: { modes?: Record<string, boolean> };
+      censorship?: { tls_domain?: string };
+    };
+    expect(parsed.inbound_tag).toBe("mtproto");
+    expect(parsed.general?.modes).toEqual({ classic: false, secure: false, tls: true });
+    expect(parsed.censorship?.tls_domain).toBe(mtproto.TLS_DOMAIN_PLACEHOLDER);
+
+    const result = validateCoreConfig("mtproto", template.configJson);
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.issues).toEqual([
+        expect.objectContaining({ code: "TELEMT_TLS_DOMAIN_PLACEHOLDER", path: "/censorship/tls_domain", severity: "error" })
+      ]);
+    }
+
+    const fixed = { ...parsed, censorship: { tls_domain: "www.example.org" } };
+    expect(validateCoreConfig("mtproto", JSON.stringify(fixed)).ok).toBe(true);
+  });
+
+  test("delegates MTProto validation failures with every issue", () => {
+    const result = validateCoreConfig("mtproto", {
+      inbound_tag: "a,b",
+      server: { port: 0 },
+      access: { users: {} },
+      censorship: { tls_domain: "www.example.org" }
+    });
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.issues.map((issue) => issue.path)).toEqual(["/inbound_tag", "/access/users", "/server/port"]);
+      expect(result.issues.every((issue) => issue.code.startsWith("TELEMT_"))).toBe(true);
+    }
+    expect(validateCoreConfig("mtproto", "{not json").ok).toBe(false);
   });
 
   test("creates and validates default Xray JSON through the facade", () => {
@@ -76,6 +119,7 @@ describe("core registry", () => {
   test("re-exports underlying browser-safe namespaces", () => {
     expect(typeof xray.createDefaultXrayCoreConfigJson).toBe("function");
     expect(typeof wireguard.generateWireGuardKeyPair).toBe("function");
+    expect(typeof mtproto.generateMtprotoSecret).toBe("function");
   });
 });
 
