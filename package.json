@@ -1,6 +1,6 @@
 {
   "name": "@pasarguard/core-kit",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Browser-safe registry facade for PasarGuard core configuration kits.",
   "type": "module",
   "packageManager": "bun",
