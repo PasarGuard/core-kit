@@ -1,4 +1,4 @@
-export type CoreKind = "xray" | "wg" | "mtproto";
+export type CoreKind = "xray" | "wg" | "mtproto" | "singbox";
 
 export type CoreKitValidationIssue = {
   readonly code: string;
@@ -11,7 +11,8 @@ export type CoreKitValidationResult<T = unknown> =
   | {
       readonly ok: true;
       readonly config: T;
-      readonly issues: readonly [];
+      /** Warnings and hints of a config that can be used. Only the `singbox` kind reports them here. */
+      readonly issues: readonly CoreKitValidationIssue[];
     }
   | {
       readonly ok: false;
@@ -34,6 +35,10 @@ export type CoreKitCapabilities = {
 
 export type CoreKitValidationOptions = {
   readonly xrayVersion?: string;
+  /** Such as `1.14.10`. The newest release the kit knows when left out. */
+  readonly singboxVersion?: string;
+  /** Tags of sing-box inbounds the panel leaves alone, so that they may have users of their own. */
+  readonly singboxExcludedInbounds?: readonly string[];
 };
 
 export type CoreKit<T = unknown> = {

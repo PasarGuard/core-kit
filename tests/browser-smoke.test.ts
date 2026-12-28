@@ -24,10 +24,12 @@ describe("browser-safe bundle", () => {
         'import { createDefaultXrayCoreConfigJson } from "@pasarguard/core-kit/xray/generators";',
         'import { generateWireGuardKeyPair } from "@pasarguard/core-kit/wireguard";',
         'import { generateMtprotoSecret } from "@pasarguard/core-kit/mtproto";',
+        'import { generateRealityKeyPair } from "@pasarguard/core-kit/singbox/generators";',
         'const template = createCoreConfigTemplate("xray");',
+        'const singboxValidation = validateCoreConfig("singbox", createCoreConfigTemplate("singbox").configJson);',
         'const validation = validateCoreConfig("xray", template.configJson);',
         'const mtprotoValidation = validateCoreConfig("mtproto", createCoreConfigTemplate("mtproto").configJson);',
-        "console.log(template.kind, validation.ok, createDefaultXrayCoreConfigJson().length, generateWireGuardKeyPair().publicKey.length, mtprotoValidation.ok, generateMtprotoSecret().length);"
+        "console.log(template.kind, validation.ok, createDefaultXrayCoreConfigJson().length, generateWireGuardKeyPair().publicKey.length, mtprotoValidation.ok, generateMtprotoSecret().length, singboxValidation.ok, generateRealityKeyPair().publicKey.length);"
       ].join("\n")
     );
 
@@ -45,6 +47,7 @@ describe("browser-safe bundle", () => {
     const bundled = (await Promise.all(result.outputs.map((output) => output.text()))).join("\n");
     expect(bundled).not.toContain("testXrayConfig");
     expect(bundled).not.toContain("findXrayBinary");
+    expect(bundled).not.toContain("checkSingboxConfig");
     expect(bundled).not.toContain("pasarguard-xray-config-kit-");
   });
 });

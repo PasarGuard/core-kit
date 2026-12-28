@@ -4,6 +4,7 @@ import {
   createCoreConfigTemplate,
   getCoreKit,
   mtproto,
+  singbox,
   supportedCoreKinds,
   validateCoreConfig,
   wireguard,
@@ -12,13 +13,15 @@ import {
 
 describe("core registry", () => {
   test("exposes stable supported core kinds", () => {
-    expect(supportedCoreKinds).toEqual(["xray", "wg", "mtproto"]);
+    expect(supportedCoreKinds).toEqual(["xray", "wg", "mtproto", "singbox"]);
     expect(coreKits.xray.kind).toBe("xray");
     expect(coreKits.wg.kind).toBe("wg");
     expect(coreKits.mtproto.kind).toBe("mtproto");
+    expect(coreKits.singbox.kind).toBe("singbox");
     expect(getCoreKit("xray").label).toBe("Xray");
     expect(getCoreKit("wg").label).toBe("WireGuard");
     expect(getCoreKit("mtproto").label).toBe("MTProto");
+    expect(getCoreKit("singbox").label).toBe("sing-box");
   });
 
   test("creates the MTProto template, which asks for a real TLS domain", () => {
@@ -86,6 +89,51 @@ describe("core registry", () => {
     expect(result.ok).toBe(true);
   });
 
+  test("creates and validates default sing-box JSON through the facade", () => {
+    const template = createCoreConfigTemplate("singbox");
+    expect(template.kind).toBe("singbox");
+
+    const parsed = JSON.parse(template.configJson) as { inbounds?: { type?: string; tag?: string }[] };
+    expect(parsed.inbounds).toHaveLength(1);
+    expect(parsed.inbounds?.[0]).toMatchObject({ type: "vless", flow: "xtls-rprx-vision" });
+
+    for (const singboxVersion of [undefined, "1.14.10", "1.14.11"]) {
+      expect(validateCoreConfig("singbox", template.configJson, { singboxVersion })).toEqual({ ok: true, config: parsed, issues: [] });
+    }
+    expect(createCoreConfigTemplate("singbox").configJson).not.toBe(template.configJson);
+  });
+
+  test("delegates sing-box validation failures by the rules of a node", () => {
+    const result = validateCoreConfig("singbox", { inbounds: [{ type: "mixed", listen_port: "1080" }] });
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.issues.map((issue) => issue.path)).toEqual(expect.arrayContaining(["/inbounds/0/listen_port", "/inbounds/0/tag"]));
+      expect(result.issues.every((issue) => issue.code.startsWith("SBK_"))).toBe(true);
+    }
+    expect(validateCoreConfig("singbox", []).ok).toBe(false);
+    expect(validateCoreConfig("singbox", "{not json").issues[0]?.code).toBe("CORE_KIT_INVALID_JSON");
+  });
+
+  test("lets excluded sing-box inbounds have their own users", () => {
+    const config = {
+      inbounds: [{ type: "vless", tag: "mine", listen: "::", listen_port: 1443, users: [{ uuid: "b831381d-6324-4d53-ad4f-8cda48b30811" }] }],
+      outbounds: [{ type: "direct", tag: "direct" }]
+    };
+    expect(validateCoreConfig("singbox", config).ok).toBe(false);
+    expect(validateCoreConfig("singbox", config, { singboxExcludedInbounds: ["mine"] }).ok).toBe(true);
+  });
+
+  test("keeps sing-box warnings of a config that can be used", () => {
+    const config = {
+      inbounds: [{ type: "mixed", tag: "in", listen: "::", listen_port: 1080 }],
+      outbounds: [{ type: "direct", tag: "direct" }],
+      route: { rules: [{ inbound: "gone", action: "sniff" }] }
+    };
+    const result = validateCoreConfig("singbox", config);
+    expect(result.ok).toBe(true);
+    expect(result.issues).toEqual([expect.objectContaining({ severity: "warning", path: expect.stringMatching(/^\/route\/rules\/0\/inbound/) })]);
+  });
+
   test("normalizes JSON parse failures", () => {
     const result = validateCoreConfig("wg", "{not json");
     expect(result.ok).toBe(false);
@@ -120,6 +168,7 @@ describe("core registry", () => {
     expect(typeof xray.createDefaultXrayCoreConfigJson).toBe("function");
     expect(typeof wireguard.generateWireGuardKeyPair).toBe("function");
     expect(typeof mtproto.generateMtprotoSecret).toBe("function");
+    expect(typeof singbox.createDefaultSingboxConfig).toBe("function");
   });
 });
 

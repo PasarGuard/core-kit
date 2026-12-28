@@ -32,6 +32,14 @@
     "./mtproto": {
       "types": "./dist/mtproto.d.ts",
       "default": "./dist/mtproto.js"
+    },
+    "./singbox": {
+      "types": "./dist/singbox.d.ts",
+      "default": "./dist/singbox.js"
+    },
+    "./singbox/generators": {
+      "types": "./dist/singbox-generators.d.ts",
+      "default": "./dist/singbox-generators.js"
     }
   },
   "scripts": {
@@ -41,6 +49,7 @@
     "prepack": "npm run build"
   },
   "dependencies": {
+    "@pasarguard/singbox-config-kit": "0.1.0",
     "@pasarguard/telemt-config-kit": "0.1.0",
     "@pasarguard/wireguard-config-kit": "0.1.0",
     "@pasarguard/xray-config-kit": "0.5.0"
