@@ -5,6 +5,7 @@
     "": {
       "name": "@pasarguard/core-kit",
       "dependencies": {
+        "@pasarguard/singbox-config-kit": "0.1.0",
         "@pasarguard/telemt-config-kit": "0.1.0",
         "@pasarguard/wireguard-config-kit": "0.1.0",
         "@pasarguard/xray-config-kit": "0.5.0",
@@ -22,6 +23,8 @@
 
     "@noble/post-quantum": ["@noble/post-quantum@0.5.4", "", { "dependencies": { "@noble/curves": "~2.0.0", "@noble/hashes": "~2.0.0" } }, "sha512-leww0zzIirrvwaYMPI9fj6aRIlA/c6Y0/lifQQ1YOOyHEr0MNH3yYpjXeiVG+tWdPps4XxGclFWX2INPO3Yo5w=="],
 
+    "@pasarguard/singbox-config-kit": ["@pasarguard/singbox-config-kit@0.1.0", "", { "dependencies": { "@stablelib/sha256": "^2.0.1", "@stablelib/x25519": "^2.0.1" } }, "sha512-Euk1zbcUB0d/4Rolj6fXY5qlwFL1hFxlFsmvXKjy56A7SGtVzhETFzAP+2dZnLr3Kw90Qtgl7BOdi1iRjlJyog=="],
+
     "@pasarguard/telemt-config-kit": ["@pasarguard/telemt-config-kit@0.1.0", "", {}, "sha512-zqJpJvRwjXQ75FZsdQckRpSWxZNRhMG5yu4+dScCVUnPr7Dv2vmfE7jEj5OQO0EbRoKSy4lFCMrTJQ66sqLxJQ=="],
 
     "@pasarguard/wireguard-config-kit": ["@pasarguard/wireguard-config-kit@0.1.0", "", { "dependencies": { "@stablelib/x25519": "^2.0.1", "zod": "^3.25.76" } }, "sha512-vC4ULRfrgsN+W9mFLHFkr74G+6yPmMtxj1/1ZjIwulHPeQ5qHVGA0ed1vSMxL9f722rmV3jj/eMeRQCasGJsrw=="],
@@ -32,11 +35,15 @@
 
     "@stablelib/bytes": ["@stablelib/bytes@2.0.1", "", {}, "sha512-QIzI6V7nkJA5CjOZ7GoceBd4CIKrJoC471VaI6jh1xPQ2cMhkhQK4HddyzCXOR2y+fBF3/5B2HO3FXXI9C+Xzg=="],
 
+    "@stablelib/hash": ["@stablelib/hash@2.0.0", "", {}, "sha512-u3WPSqGido8lwJuMcrBgM5K54LrPGhkWAdtsyccf7dGsLixAZUds77zOAbu7bvKPwQlmoByH0txBi5rTmEKuHg=="],
+
     "@stablelib/int": ["@stablelib/int@2.0.1", "", {}, "sha512-Ht63fQp3wz/F8U4AlXEPb7hfJOIILs8Lq55jgtD7KueWtyjhVuzcsGLSTAWtZs3XJDZYdF1WcSKn+kBtbzupww=="],
 
     "@stablelib/keyagreement": ["@stablelib/keyagreement@2.0.1", "", { "dependencies": { "@stablelib/bytes": "^2.0.1" } }, "sha512-2+tWBLCMtWlHQ7GqjD5L+lQRyWtun4Lou0IOdTML8zuTuAS0EgihnHFx+4uMZwYU1In40J/WlpyKSLidHfStRQ=="],
 
     "@stablelib/random": ["@stablelib/random@2.0.1", "", { "dependencies": { "@stablelib/binary": "^2.0.1", "@stablelib/wipe": "^2.0.1" } }, "sha512-W6GAtXEEs7r+dSbuBsvoFmlyL3gLxle41tQkjKu17dDWtDdjhVUbtRfRCQcCUeczwkgjQxMPopgwYEvxXtHXGw=="],
+
+    "@stablelib/sha256": ["@stablelib/sha256@2.0.3", "", { "dependencies": { "@stablelib/binary": "^2.0.1", "@stablelib/hash": "^2.0.0", "@stablelib/wipe": "^2.0.1" } }, "sha512-vs5f+iS+BMwqE1JVHn/gTs+Ajadl8Z14DnAar0Yy5mOkR6cY7gLlkGfCeOA2577LptKzY2/1FLOzB+SmCp5dnw=="],
 
     "@stablelib/wipe": ["@stablelib/wipe@2.0.1", "", {}, "sha512-1eU2K9EgOcV4qc9jcP6G72xxZxEm5PfeI5H55l08W95b4oRJaqhmlWRc4xZAm6IVSKhVNxMi66V67hCzzuMTAg=="],
 
